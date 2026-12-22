@@ -137,7 +137,9 @@ Checks whether the given deep-link URL represents a successful payment redirect.
 |---|---|---|
 | `url` | `string` | The deep-link URL received via `Application.deepLinkActivated`. |
 
-**Returns:** `true` if the URL matches the Breeze payment success pattern; otherwise `false`.
+**Returns:** `true` if the URL matches the Breeze payment success pattern; otherwise `false`. A `null` or empty `url` returns `false`.
+
+**Throws:** `UriFormatException` — when `url` is non-empty and cannot be parsed as an absolute URI (e.g. `"breeze-payment/purchase/success"`, which has no scheme).
 
 ---
 
