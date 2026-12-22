@@ -330,10 +330,9 @@ The SDK implements several security measures:
 
 | Measure | Details |
 |---------|---------|
-| **Host validation** | `directPaymentUrl` must have a host ending in `.breeze.cash` (iOS + Android native) |
+| **Host validation** | `directPaymentUrl` must have a host ending in `.breeze.cash` or `.breeze.com` (iOS + Android native) |
 | **No client-side payment trust** | Deep link URLs are **not** authoritative — always verify via webhook + server |
 | **Log stripping** | Request JSON not logged unless `BREEZE_DEBUG` is defined |
-| **URL encoding** | Order IDs are escaped with `Uri.EscapeDataString` to prevent path traversal |
 
 ### ⚠️ Deep Link Security
 
@@ -365,7 +364,6 @@ For the full API documentation, see the [online API reference](https://breeze-co
 | `BrzPaymentDialogDismissReason` | `CloseTapped`, `DirectPaymentTapped`, `AppStoreTapped`, `GoogleStoreTapped` |
 | `BrzPaymentWebviewDismissReason` | `Dismissed`, `PaymentSuccess`, `PaymentFailure`, `LoadError` |
 | `BrzPaymentOptionsTheme` | `Auto`, `Light`, `Dark` |
-| `BrzPaymentStatus` | `Pending`, `Succeeded`, `Failed`, `Expired`, `Refunded`, `Unknown` |
 | `BrzShowPaymentOptionsResultCode` | `Success`, `NullInput`, `InvalidUtf8`, `JsonDecodingFailed` |
 | `BrzShowPaymentWebviewResultCode` | `Success`, `NullInput`, `InvalidUtf8`, `JsonDecodingFailed`, `InvalidUrl` |
 
@@ -401,7 +399,7 @@ The SDK includes unit tests in `sdks/Unity/Breeze/Tests/Runtime/`:
 | `TestBreezeNativeModels` / `Expanded` | JSON serialization, enum values, edge cases |
 | `TestBreezeSingleton` | Init/uninit, re-init, cleanup |
 | `TestBreezeIntegration` | End-to-end payment flows |
-| `TestBreezeSecurity` | URL validation, HTTPS enforcement |
+| `TestBreezeSecurity` | URL validation, URL injection, deep-link spoofing |
 | `TestBreezeNativeNoop` | Editor noop: DismissPaymentPageView no-op, device ID stability, interface compliance |
 | `TestAndroidCallbackParsing` | Android bridge int vs string reason parsing, dismiss reason enum coverage |
 
@@ -415,7 +413,7 @@ If you see `"BreezePayment already initialized"`, call `Breeze.Uninitialize()` b
 ### Payment Dialog Not Appearing
 - Verify `Breeze.Initialize()` was called with a valid `AppScheme`
 - Ensure you're running on a physical device or simulator (Editor uses Noop implementation)
-- Check that `directPaymentUrl` host ends with `.breeze.cash`
+- Check that `directPaymentUrl` host ends with `.breeze.cash` or `.breeze.com`
 
 ### Android: Chrome Custom Tabs Not Opening
 - Chrome or a Custom Tabs-compatible browser must be installed
