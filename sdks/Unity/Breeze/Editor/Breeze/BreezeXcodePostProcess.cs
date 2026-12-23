@@ -46,7 +46,7 @@ namespace BreezeSdk.Editor
             if (!settings.EnableDeepLinkIos || string.IsNullOrEmpty(scheme))
             {
                 Debug.Log("[Breeze] iOS deep link configuration skipped. " +
-                    "Set the URL scheme in Breeze > Setup to enable automatic deep link setup.");
+                    "Set the URL scheme in Tools > Breeze > Setup to enable automatic deep link setup.");
                 return;
             }
 

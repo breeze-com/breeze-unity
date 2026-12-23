@@ -64,6 +64,18 @@ namespace BreezeSdk.Runtime.Tests
         }
 
         [Test]
+        public void Initialize_EmptyAppScheme_ErrorNamesSetupMenuPath()
+        {
+            var settings = BreezeRuntimeSettings.Load();
+            Assume.That(settings == null || string.IsNullOrEmpty(settings.AppScheme),
+                "The host project has a saved AppScheme, so Initialize would not throw.");
+
+            var config = new BreezeConfiguration { AppScheme = "" };
+            var ex = Assert.Throws<ArgumentException>(() => Breeze.Initialize(config));
+            StringAssert.Contains("Tools > Breeze > Setup", ex.Message);
+        }
+
+        [Test]
         public void Initialize_WithEnvironmentDevelopment_Succeeds()
         {
             var config = new BreezeConfiguration

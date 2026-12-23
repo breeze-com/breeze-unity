@@ -21,7 +21,7 @@ namespace BreezeSdk.Runtime
 
         /// <summary>
         /// Initializes the Breeze SDK singleton using settings configured in the Breeze Setup editor window.
-        /// The <see cref="BreezeRuntimeSettings"/> asset must exist (created automatically when you save in <c>Breeze &gt; Setup</c>).
+        /// The <see cref="BreezeRuntimeSettings"/> asset must exist (created automatically when you save in <c>Tools &gt; Breeze &gt; Setup</c>).
         /// </summary>
         /// <exception cref="ArgumentException">Thrown when the runtime settings asset is missing or <c>AppScheme</c> is empty.</exception>
         public static void Initialize()
@@ -52,7 +52,7 @@ namespace BreezeSdk.Runtime
                 if (runtimeSettings == null || string.IsNullOrEmpty(runtimeSettings.AppScheme))
                 {
                     throw new ArgumentException(
-                        "AppScheme is not configured. Open the Breeze Setup window (Breeze > Setup) " +
+                        "AppScheme is not configured. Open the Breeze Setup window (Tools > Breeze > Setup) " +
                         "in the Unity Editor to set your URL scheme, then click Save Settings.");
                 }
                 configuration.AppScheme = runtimeSettings.AppScheme;
@@ -221,7 +221,7 @@ namespace BreezeSdk.Runtime
             if (string.IsNullOrEmpty(this.configuration.AppScheme))
             {
                 throw new ArgumentException(
-                    "AppScheme is required. Open the Breeze Setup window (Breeze > Setup) " +
+                    "AppScheme is required. Open the Breeze Setup window (Tools > Breeze > Setup) " +
                     "in the Unity Editor to set your URL scheme, then click Save Settings.");
             }
         }

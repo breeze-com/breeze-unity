@@ -26,7 +26,7 @@ namespace BreezeSdk.Runtime
 
         /// <summary>
         /// The custom URL scheme registered for the application (e.g. <c>"yourgame"</c>).
-        /// Configured via the Breeze Setup editor window (<c>Breeze &gt; Setup</c>).
+        /// Configured via the Breeze Setup editor window (<c>Tools &gt; Breeze &gt; Setup</c>).
         /// </summary>
         public string AppScheme => appScheme;
 
