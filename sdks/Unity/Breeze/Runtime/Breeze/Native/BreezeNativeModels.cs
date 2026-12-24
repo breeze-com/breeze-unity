@@ -13,7 +13,7 @@ namespace BreezeSdk.Runtime
         /// <summary>
         /// Optional title displayed at the top of the payment options dialog.
         /// </summary>
-        [JsonProperty("title")]
+        [JsonProperty("title", NullValueHandling = NullValueHandling.Ignore)]
         public string Title { get; set; }
 
         /// <summary>
@@ -26,14 +26,14 @@ namespace BreezeSdk.Runtime
         /// The deep-link URL that opens the Breeze payment web view directly.
         /// Used when the user selects the "Pay with Breeze" option.
         /// </summary>
-        [JsonProperty("directPaymentUrl")]
+        [JsonProperty("directPaymentUrl", NullValueHandling = NullValueHandling.Ignore)]
         public string DirectPaymentUrl { get; set; }
 
         /// <summary>
         /// An optional opaque string payload forwarded to the <see cref="Breeze.OnPaymentOptionsDialogDismissed"/> event.
         /// Use this to carry through any context your game needs when handling the dismissal.
         /// </summary>
-        [JsonProperty("data")]
+        [JsonProperty("data", NullValueHandling = NullValueHandling.Ignore)]
         public string Data { get; set; }
 
         /// <summary>
@@ -89,13 +89,13 @@ namespace BreezeSdk.Runtime
         /// <summary>
         /// Short promotional label shown on the product tile, e.g. <c>"10% off"</c>.
         /// </summary>
-        [JsonProperty("decoration")]
+        [JsonProperty("decoration", NullValueHandling = NullValueHandling.Ignore)]
         public string Decoration { get; set; }
 
         /// <summary>
         /// Product icon image URL. Loaded and displayed inside the dialog at runtime.
         /// </summary>
-        [JsonProperty("productIconUrl")]
+        [JsonProperty("productIconUrl", NullValueHandling = NullValueHandling.Ignore)]
         public string ProductIconUrl { get; set; }
     }
 
@@ -158,14 +158,14 @@ namespace BreezeSdk.Runtime
         /// The deep-link URL that the payment web view will load.
         /// Typically provided by the Breeze backend or constructed via your game server.
         /// </summary>
-        [JsonProperty("directPaymentUrl")]
+        [JsonProperty("directPaymentUrl", NullValueHandling = NullValueHandling.Ignore)]
         public string DirectPaymentUrl { get; set; }
 
         /// <summary>
         /// An optional opaque string payload forwarded to the <see cref="Breeze.OnPaymentWebviewDismissed"/> event.
         /// Use this to carry through any context your game needs when handling the dismissal.
         /// </summary>
-        [JsonProperty("data")]
+        [JsonProperty("data", NullValueHandling = NullValueHandling.Ignore)]
         public string Data { get; set; }
     }
 

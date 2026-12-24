@@ -180,6 +180,30 @@ namespace BreezeSdk.Runtime.Tests
             Assert.IsTrue(json.Contains("\"theme\""));
         }
 
+        // Android's org.json optString reads an explicit JSON null as the string "null",
+        // so unset optional fields must be left out of the request.
+        [Test]
+        public void Request_UnsetOptionalFields_AreOmittedFromJson()
+        {
+            var request = new BrzShowPaymentOptionsDialogRequest
+            {
+                ProductDisplayInfo = new BrzProductDisplayInfo
+                {
+                    DisplayName = "P",
+                    OriginalPrice = "$2",
+                    BreezePrice = "$1"
+                }
+            };
+            string json = JsonConvert.SerializeObject(request);
+            Assert.AreEqual("{\"product\":{\"displayName\":\"P\",\"originalPrice\":\"$2\",\"breezePrice\":\"$1\"}}", json);
+        }
+
+        [Test]
+        public void WebviewRequest_UnsetOptionalFields_AreOmittedFromJson()
+        {
+            Assert.AreEqual("{}", JsonConvert.SerializeObject(new BrzShowPaymentWebviewRequest()));
+        }
+
         // ─── BrzProductDisplayInfo edge cases ───────────────────────────────
 
         [Test]
