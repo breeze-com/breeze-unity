@@ -11,20 +11,22 @@ namespace BreezeSdk.Runtime
     public class BrzShowPaymentOptionsDialogRequest
     {
         /// <summary>
-        /// Optional title displayed at the top of the payment options dialog.
+        /// Title displayed at the top of the payment options dialog. Required on iOS; optional on Android.
         /// </summary>
         [JsonProperty("title")]
         public string Title { get; set; }
 
         /// <summary>
         /// Display information for the product being purchased (name, price, icon, etc.).
+        /// Required on iOS, including <see cref="BrzProductDisplayInfo.DisplayName"/>,
+        /// <see cref="BrzProductDisplayInfo.OriginalPrice"/> and <see cref="BrzProductDisplayInfo.BreezePrice"/>.
         /// </summary>
         [JsonProperty("product")]
         public BrzProductDisplayInfo ProductDisplayInfo { get; set; }
 
         /// <summary>
-        /// The deep-link URL that opens the Breeze payment web view directly.
-        /// Used when the user selects the "Pay with Breeze" option.
+        /// The Breeze payment page URL, opened in the browser when the user selects direct payment.
+        /// The host must end in <c>.breeze.cash</c> or <c>.breeze.com</c>.
         /// </summary>
         [JsonProperty("directPaymentUrl")]
         public string DirectPaymentUrl { get; set; }
@@ -155,8 +157,8 @@ namespace BreezeSdk.Runtime
     public class BrzShowPaymentWebviewRequest
     {
         /// <summary>
-        /// The deep-link URL that the payment web view will load.
-        /// Typically provided by the Breeze backend or constructed via your game server.
+        /// The Breeze payment page URL that the payment web view will load, typically returned by your game server.
+        /// The host must end in <c>.breeze.cash</c> or <c>.breeze.com</c>.
         /// </summary>
         [JsonProperty("directPaymentUrl")]
         public string DirectPaymentUrl { get; set; }

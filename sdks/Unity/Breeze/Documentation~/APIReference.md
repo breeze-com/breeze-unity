@@ -209,7 +209,7 @@ Raised when the payment web view closes. Subscribe before calling `ShowPaymentWe
 | Argument | Type | Description |
 |---|---|---|
 | `reason` | `BrzPaymentWebviewDismissReason` | How the web view was dismissed. |
-| `data` | `string` | Optional JSON payload forwarded from the request's `Data` field. |
+| `data` | `string` | The request's `Data` field. If the payment page reports success or failure through its JavaScript bridge, this is instead the string the page passed (empty if it passed none). |
 
 ---
 
@@ -287,11 +287,13 @@ public class BrzShowPaymentOptionsDialogRequest
 
 | Property | Type | Required | Description |
 |---|---|---|---|
-| `Title` | `string` | No | Title shown at the top of the dialog. |
-| `ProductDisplayInfo` | `BrzProductDisplayInfo` | No | Product name, pricing, and icon to display. |
-| `DirectPaymentUrl` | `string` | Yes | Deep-link URL used when the user selects "Pay with Breeze". |
+| `Title` | `string` | iOS: yes. Android: no | Title shown at the top of the dialog. |
+| `ProductDisplayInfo` | `BrzProductDisplayInfo` | iOS: yes. Android: no | Product name, pricing, and icon to display. |
+| `DirectPaymentUrl` | `string` | Yes | Breeze payment page URL from your server, opened in the browser when the user selects direct payment. The host must end in `.breeze.cash` or `.breeze.com`. |
 | `Data` | `string` | No | Opaque payload forwarded to `OnPaymentOptionsDialogDismissed`. |
 | `Theme` | `BrzPaymentOptionsTheme?` | No | Dialog color theme. `null` follows system appearance. |
+
+On iOS, a request that leaves `Title` or `ProductDisplayInfo` unset, or that leaves `DisplayName`, `OriginalPrice`, or `BreezePrice` unset on the product, fails to decode. The dialog is not shown and `OnPaymentOptionsDialogDismissed` is not raised.
 
 ---
 
@@ -321,9 +323,9 @@ public class BrzProductDisplayInfo
 
 | Property | Type | Description |
 |---|---|---|
-| `DisplayName` | `string` | Human-readable product name, e.g. `"1000 Gold Coins"`. |
-| `OriginalPrice` | `string` | Regular price string shown as the crossed-out price, e.g. `"$9.99"`. |
-| `BreezePrice` | `string` | Discounted Breeze price string, e.g. `"$8.99"`. |
+| `DisplayName` | `string` | Required on iOS. Human-readable product name, e.g. `"1000 Gold Coins"`. |
+| `OriginalPrice` | `string` | Required on iOS. Regular price string shown as the crossed-out price, e.g. `"$9.99"`. |
+| `BreezePrice` | `string` | Required on iOS. Discounted Breeze price string, e.g. `"$8.99"`. |
 | `Decoration` | `string` | Short promo label, e.g. `"10% off"`. |
 | `ProductIconUrl` | `string` | URL of the product icon image loaded at runtime. |
 
@@ -356,7 +358,7 @@ public class BrzShowPaymentWebviewRequest
 
 | Property | Type | Required | Description |
 |---|---|---|---|
-| `DirectPaymentUrl` | `string` | Yes | The payment URL loaded by the web view. |
+| `DirectPaymentUrl` | `string` | Yes | The payment URL loaded by the web view. The host must end in `.breeze.cash` or `.breeze.com`. |
 | `Data` | `string` | No | Opaque payload forwarded to `OnPaymentWebviewDismissed`. |
 
 ---
