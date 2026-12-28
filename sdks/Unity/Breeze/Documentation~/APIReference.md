@@ -2,7 +2,7 @@
 
 **Package:** `com.breeze.payment-unity`  
 **Namespace:** `BreezeSdk.Runtime`  
-**Platforms:** iOS 15.0+, Android API 21+  
+**Platforms:** iOS 15.0+, Android API 25+  
 
 ---
 
