@@ -17,7 +17,7 @@ The Breeze Payment Unity SDK enables seamless payment integration for Unity game
 
 - Unity 6.3 LTS or later
 - iOS 15.0+ (for iOS builds)
-- Android API 21+ (for Android builds)
+- Android API 25+ (for Android builds)
 - .NET Standard 2.1 or .NET Framework 4.8
 
 ## Installation
@@ -131,7 +131,8 @@ void OnPaymentDialogDismissed(BrzPaymentDialogDismissReason reason, string data)
             // User selected Breeze direct payment — browser opened
             // Start polling for payment confirmation (see step 4)
             break;
-        case BrzPaymentDialogDismissReason.AppStoreTapped:
+        case BrzPaymentDialogDismissReason.AppStoreTapped:     // iOS
+        case BrzPaymentDialogDismissReason.GoogleStoreTapped:  // Android
             // User selected App Store / Google Play — trigger IAP purchase
             break;
     }
