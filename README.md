@@ -128,7 +128,8 @@ void OnPaymentDialogDismissed(BrzPaymentDialogDismissReason reason, string data)
             // User closed the dialog without selecting a payment method
             break;
         case BrzPaymentDialogDismissReason.DirectPaymentTapped:
-            // User selected Breeze direct payment — browser opened
+            // User selected Breeze direct payment (this does not mean they paid)
+            // iOS: raised after the in-app browser closes. Android: sent when the browser is launched
             // Start polling for payment confirmation (see step 4)
             break;
         case BrzPaymentDialogDismissReason.AppStoreTapped:     // iOS

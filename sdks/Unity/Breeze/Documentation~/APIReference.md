@@ -163,7 +163,7 @@ Presents the Breeze payment options bottom sheet over the current Unity view. Wh
 public void DismissPaymentPageView()
 ```
 
-Programmatically dismisses any currently-visible payment page web view. No-op if the web view is not shown.
+Programmatically dismisses the in-app browser (`SFSafariViewController`) opened by the payment options dialog. iOS only; no-op on Android and in the Editor, and when that browser is not shown. It does not close the web view opened by `ShowPaymentWebview`.
 
 ---
 
@@ -190,6 +190,8 @@ public event Action<BrzPaymentDialogDismissReason, string> OnPaymentOptionsDialo
 ```
 
 Raised when the payment options dialog closes. Subscribe before calling `ShowPaymentOptionsDialog`.
+
+For `DirectPaymentTapped`, the timing differs by platform. On iOS the event is raised after the in-app browser closes, either by the user or through `DismissPaymentPageView()`. On Android it is sent as soon as the browser is launched, without waiting for it to close. Neither means that the payment succeeded.
 
 | Argument | Type | Description |
 |---|---|---|
