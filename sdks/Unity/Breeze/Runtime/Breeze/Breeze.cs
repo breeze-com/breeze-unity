@@ -76,6 +76,9 @@ namespace BreezeSdk.Runtime
         /// Raised when the payment options dialog is dismissed.
         /// The first argument is the <see cref="BrzPaymentDialogDismissReason"/> indicating why it was closed;
         /// the second argument is an optional JSON data payload from the dialog.
+        /// For <see cref="BrzPaymentDialogDismissReason.DirectPaymentTapped"/> the timing differs by platform:
+        /// iOS raises the event after the in-app browser closes, while Android sends it as soon as the browser
+        /// is launched, without waiting for it to close. Neither means that the payment succeeded.
         /// </summary>
         public event Action<BrzPaymentDialogDismissReason, string> OnPaymentOptionsDialogDismissed;
 
@@ -153,7 +156,8 @@ namespace BreezeSdk.Runtime
         }
 
         /// <summary>
-        /// Programmatically dismisses any currently-visible payment page web view (iOS only).
+        /// Programmatically dismisses the in-app browser opened by the payment options dialog (iOS only).
+        /// It does not close the web view opened by <see cref="ShowPaymentWebview"/>.
         /// 
         /// On Android this is a no-op because Chrome Custom Tabs run in a separate process
         /// and are automatically removed from the back stack when the deep link returns.
