@@ -170,6 +170,8 @@ namespace BreezeSdk.Runtime
         /// <summary>
         /// Presents the Breeze payment web view over the current Unity view, loading the given payment URL.
         /// When the user dismisses the web view, <see cref="OnPaymentWebviewDismissed"/> is raised on the main thread.
+        /// If the URL is missing, cannot be parsed, or has a host that is not allowed, the web view is not shown
+        /// and the event is not raised.
         /// </summary>
         /// <param name="request">The request containing the direct payment URL and optional data payload.</param>
         public void ShowPaymentWebview(BrzShowPaymentWebviewRequest request)

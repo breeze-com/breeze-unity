@@ -191,7 +191,7 @@ void OnPaymentWebviewDismissed(BrzPaymentWebviewDismissReason reason, string dat
 }
 ```
 
-> **Note:** Unlike `ShowPaymentOptionsDialog`, the webview handles the entire payment flow natively — no deep link handling or `DismissPaymentPageView()` call is needed.
+> **Note:** Unlike `ShowPaymentOptionsDialog`, the webview handles the entire payment flow natively — no deep link handling or `DismissPaymentPageView()` call is needed. If the URL is missing or its host is not allowed (see [Security](#security)), the webview is not shown and `OnPaymentWebviewDismissed` is not raised.
 
 ### 5. Set Up Deep Links
 
