@@ -175,6 +175,8 @@ public void ShowPaymentWebview(BrzShowPaymentWebviewRequest request)
 
 Presents the Breeze payment web view, loading the provided payment URL. When dismissed, `OnPaymentWebviewDismissed` is raised on the main thread.
 
+If `DirectPaymentUrl` is missing, cannot be parsed, or has a host that is not allowed, the web view is not shown and `OnPaymentWebviewDismissed` is not raised (not even with `LoadError`). This method returns nothing, so check the URL before calling it and do not rely on the event to clean up after a rejected request.
+
 | Parameter | Type | Description |
 |---|---|---|
 | `request` | `BrzShowPaymentWebviewRequest` | Direct payment URL and optional data payload. |
@@ -296,6 +298,8 @@ public class BrzShowPaymentOptionsDialogRequest
 | `Theme` | `BrzPaymentOptionsTheme?` | No | Dialog color theme. `null` follows system appearance. |
 
 On iOS, a request that leaves `Title` or `ProductDisplayInfo` unset, or that leaves `DisplayName`, `OriginalPrice`, or `BreezePrice` unset on the product, fails to decode. The dialog is not shown and `OnPaymentOptionsDialogDismissed` is not raised.
+
+A missing or disallowed `DirectPaymentUrl` behaves differently: the dialog is not shown, but `OnPaymentOptionsDialogDismissed` is raised with `CloseTapped`. On iOS the App Store storefront is checked first, so if the storefront is not USA or cannot be read, the event is raised with `AppStoreTapped` whatever the URL.
 
 ---
 
@@ -425,4 +429,4 @@ These enums are returned by the native layer and are not intended for game code.
 | `NullInput` | `1` | Null input provided. |
 | `InvalidUtf8` | `2` | Request JSON contained invalid UTF-8. |
 | `JsonDecodingFailed` | `3` | Request JSON could not be decoded. |
-| `InvalidUrl` | `4` | The provided payment URL was malformed. |
+| `InvalidUrl` | `4` | The payment URL was missing, malformed, or on a host that is not allowed. |
