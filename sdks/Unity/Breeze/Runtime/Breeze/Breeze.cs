@@ -139,7 +139,7 @@ namespace BreezeSdk.Runtime
         /// Returns a stable, device-unique identifier suitable for correlating sessions.
         /// On iOS this is the vendor identifier (IDFV); on Android it is the Android ID.
         /// </summary>
-        /// <returns>A non-empty string containing the device unique identifier.</returns>
+        /// <returns>The identifier. On a device it can be empty (or <c>null</c> on Android) when the platform does not provide one, so check it with <see cref="string.IsNullOrEmpty"/>.</returns>
         public string GetDeviceUniqueId()
         {
             return BreezeNative.Instance.GetDeviceUniqueId();

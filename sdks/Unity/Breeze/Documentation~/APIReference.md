@@ -121,7 +121,9 @@ public string GetDeviceUniqueId()
 
 Returns a stable device-unique identifier. On iOS this is the vendor identifier (IDFV); on Android it is the Android ID.
 
-**Returns:** A non-empty string.
+In the Editor it is a random GUID stored in `PlayerPrefs`.
+
+**Returns:** The identifier. On a device it can be empty (or `null` on Android) when the platform does not provide one, so check it with `string.IsNullOrEmpty`.
 
 ---
 
